@@ -1,0 +1,198 @@
+/* ============================================================
+   LRMD Apdovanojimas — diplomas už nuopelnus
+   A4 landscape, kairė navy juosta + dešinė balta sritis
+   ============================================================ */
+
+/* Atjungti standartinį herbų rėmą */
+body.apdovanojimas-body .border-frame { display: none !important; }
+body.apdovanojimas-body .vertical-divider { display: none !important; }
+body.apdovanojimas-body .content { display: none !important; }
+body.apdovanojimas-body .signatures { display: none !important; }
+body.apdovanojimas-body .content::before { display: none !important; }
+
+.apdovanojimas {
+  background: #ffffff;
+  position: relative;
+  display: grid;
+  grid-template-columns: 78mm 1fr;
+  overflow: hidden;
+}
+
+/* ====== Kairė navy juosta ====== */
+.left-strip {
+  background: #1a2068;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14mm 6mm 12mm;
+}
+.diamond-pattern {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+}
+.lrmd-logo-strip {
+  width: 36mm;
+  height: auto;
+  position: relative;
+  z-index: 1;
+  margin-top: 18mm;
+}
+.iaru-block {
+  position: absolute;
+  bottom: 10mm;
+  left: 6mm;
+  right: 6mm;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+}
+.iaru-diamond {
+  width: 14mm;
+  height: auto;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.iaru-text {
+  color: #ffffff;
+  font-family: 'Open Sans', sans-serif;
+  line-height: 1.15;
+}
+.iaru-text .iaru-name {
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.iaru-text .iaru-tag {
+  font-size: 6.5pt;
+  font-weight: 400;
+  font-style: italic;
+  margin-top: 0.5mm;
+}
+
+/* ====== Dešinė balta sritis ====== */
+.right-area {
+  background: white;
+  position: relative;
+  padding: 22mm 18mm 16mm 22mm;
+  overflow: hidden;
+}
+.diamond-pattern-light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.ap-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Antraštė */
+.ap-header {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 12pt;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #1a2068;
+  margin-bottom: 6mm;
+}
+
+/* Pagrindinis pavadinimas APDOVANOJIMAS */
+.ap-title {
+  font-family: 'Montserrat', 'Open Sans', sans-serif;
+  font-weight: 200;
+  font-size: 42pt;
+  color: #1a2068;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  margin: 0;
+}
+.ap-rule {
+  border-bottom: 0.6pt solid #1a2068;
+  margin-top: 4mm;
+  margin-bottom: 0;
+}
+
+/* Gavėjas */
+.ap-recipient {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 400;
+  font-size: 22pt;
+  color: #1a2068;
+  margin-top: 28mm;
+  margin-bottom: 6mm;
+}
+
+/* Apdovanojimo tekstas */
+.ap-text {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 400;
+  font-size: 14pt;
+  color: #1a2068;
+  line-height: 1.55;
+  max-width: 165mm;
+  white-space: pre-line;
+}
+
+/* Apatinė juosta */
+.ap-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding-top: 10mm;
+}
+.ap-foot-left, .ap-foot-right {
+  display: flex;
+  flex-direction: column;
+}
+.ap-role, .ap-signer {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 13pt;
+  font-weight: 600;
+  color: #1a2068;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ap-date {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 11pt;
+  font-weight: 400;
+  font-style: italic;
+  color: #1a2068;
+  margin-top: 1mm;
+}
+.ap-foot-right {
+  text-align: right;
+}
+
+/* Textarea formoje */
+.controls textarea {
+  margin-top: 4px;
+  padding: 7px 10px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: inherit;
+  min-width: 280px;
+  color: #222;
+  resize: vertical;
+}
+.controls textarea:focus {
+  outline: 2px solid #1B2575;
+  border-color: #1B2575;
+}

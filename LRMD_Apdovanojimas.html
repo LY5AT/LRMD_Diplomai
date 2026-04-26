@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<title>LRMD Apdovanojimas</title>
+<script src="auth.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Montserrat:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="diploma.css">
+<link rel="stylesheet" href="apdovanojimas.css">
+</head>
+<body class="apdovanojimas-body">
+
+<div class="controls">
+  <h2>LRMD Apdovanojimas — laukai</h2>
+
+  <label>Gavėjas (naudininko linksnis)
+    <input id="f-recipient" value="Rolandui Žakeliui, LY5AA" size="40" placeholder="Vardenis Pavardeniui, LYxXX">
+  </label>
+
+  <label>Apdovanojimo tekstas (už ką)
+    <textarea id="f-award-text" rows="3" cols="60">už nuoseklų naujų radijo mėgėjų pritraukimą į radijo sportą ir jų ugdymą, varžybų organizavimą ir ilgametį indėlį į radijo sporto populiarinimą</textarea>
+  </label>
+
+  <label>Data
+    <input id="f-date" value="2025 m. liepos 26 d." size="22">
+  </label>
+
+  <label>Pasirašantis (LRMD prezidentas)
+    <input id="f-signer" value="Valerijus Simulik" size="26">
+  </label>
+
+  <button onclick="window.print()">Spausdinti / PDF</button>
+
+  <a class="link-en" href="index.html">← Atgal</a>
+
+  <div class="warn">
+    <strong>⚠ Spausdinant svarbu</strong> — naršyklės dialoge:
+    <code>Paper size: A4</code> · <code>Layout: Landscape</code> · <strong><code>Margins: None</code></strong> · <code>Background graphics: ON</code>.
+  </div>
+</div>
+
+<div class="page-wrap">
+ <div class="scale-wrap">
+  <div class="diploma apdovanojimas">
+
+    <!-- Kairė juosta (navy) -->
+    <div class="left-strip">
+<!-- LRMD logo (spalvotas PNG, kaip kituose diplomuose) -->
+      <img class="lrmd-logo-strip" src="assets/lrmd_logo.png" alt="LRMD">
+
+      <!-- IARU oficialus logo + tagline -->
+      <div class="iaru-block">
+        <img class="iaru-diamond" src="assets/iaru_logo.png" alt="IARU">
+        <div class="iaru-text">
+          <div class="iaru-name">International Amateur Radio Union</div>
+          <div class="iaru-tag">Working for the future of Amateur Radio</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dešinė pusė (balta) -->
+    <div class="right-area">
+<div class="ap-content">
+        <div class="ap-header">Lietuvos radijo mėgėjų draugija</div>
+        <div class="ap-title">APDOVANOJIMAS</div>
+        <div class="ap-rule"></div>
+
+        <div class="ap-recipient" id="o-recipient">Rolandui Žakeliui, LY5AA</div>
+        <div class="ap-text" id="o-award-text">už nuoseklų naujų radijo mėgėjų pritraukimą į radijo sportą ir jų ugdymą, varžybų organizavimą ir ilgametį indėlį į radijo sporto populiarinimą</div>
+
+        <div class="ap-footer">
+          <div class="ap-foot-left">
+            <div class="ap-role">LRMD Prezidentas</div>
+            <div class="ap-date" id="o-date">2025 m. liepos 26 d.</div>
+          </div>
+          <div class="ap-foot-right">
+            <div class="ap-signer" id="o-signer">Valerijus Simulik</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+ </div>
+</div>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const bind = (inputId, outputId) => {
+      const inp = document.getElementById(inputId);
+      const out = document.getElementById(outputId);
+      if (!inp || !out) return;
+      const sync = () => { out.textContent = inp.value; };
+      inp.addEventListener('input', sync);
+      inp.addEventListener('change', sync);
+      sync();
+    };
+    bind('f-recipient', 'o-recipient');
+    bind('f-award-text', 'o-award-text');
+    bind('f-date', 'o-date');
+    bind('f-signer', 'o-signer');
+
+    // Mastelis peržiūrai (perimama iš diploma.js)
+    function fitToViewport() {
+      const wrap = document.querySelector('.scale-wrap');
+      const diploma = document.querySelector('.diploma');
+      const controls = document.querySelector('.controls');
+      if (!wrap || !diploma) return;
+      const availableWidth = window.innerWidth - 24;
+      const availableHeight = window.innerHeight - (controls ? controls.offsetHeight : 0) - 24;
+      const scaleW = availableWidth / diploma.offsetWidth;
+      const scaleH = availableHeight / diploma.offsetHeight;
+      const scale = Math.min(1, scaleW, scaleH);
+      wrap.style.transform = `scale(${scale})`;
+      wrap.style.height = diploma.offsetHeight * scale + 'px';
+      wrap.style.width = diploma.offsetWidth * scale + 'px';
+    }
+    window.addEventListener('load', fitToViewport);
+    window.addEventListener('resize', fitToViewport);
+    fitToViewport();
+  });
+</script>
+
+</body>
+</html>
