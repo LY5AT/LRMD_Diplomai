@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LRMD WAL Contest Diploma (EN)</title>
+<script src="auth.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="diploma.css">
+</head>
+<body>
+
+<div class="controls">
+  <h2>LRMD WAL Contest Diploma — fields</h2>
+
+  <label>Recipient (name + callsign or club name)
+    <input id="f-recipient" value="Janis Oskars Vanags, YL3AD" size="40">
+  </label>
+
+  <label>Place (Roman numeral)
+    <select id="f-place">
+      <option selected>I</option><option>II</option><option>III</option>
+    </select>
+  </label>
+
+  <label>Category
+    <select id="f-category">
+      <optgroup label="— Standard (with place) —">
+        <option value="in mobile stations (M) category" data-type="standard">M — mobile stations</option>
+        <option value="in portable stations (P) category" data-type="standard">P — portable stations</option>
+        <option value="in stationary stations (S) category" data-type="standard">S — stationary stations</option>
+        <option value="in SWL category" data-type="standard">SWL category</option>
+        <option value="in club category" data-type="standard">in club category</option>
+        <option value="in DX (foreign participants) category" data-type="standard" selected>DX (foreign participants)</option>
+        <option value="in overall category" data-type="standard">overall category</option>
+        <option value="in youth category" data-type="standard">youth category</option>
+      </optgroup>
+      <optgroup label="— Special (no place) —">
+        <option value="for best CW result" data-type="special">CW — best result</option>
+        <option value="for best SSB result" data-type="special">SSB — best result</option>
+        <option value="for best QRP (≤10 W) result" data-type="special">QRP (≤10 W) — best result</option>
+        <option value="as youngest contest participant" data-type="special">youngest participant</option>
+        <option value="for best result among women" data-type="special">best women's result</option>
+      </optgroup>
+    </select>
+  </label>
+
+  <label>Year
+    <input id="f-year" value="2025" size="6">
+  </label>
+
+  <label>City
+    <input id="f-city" value="Vilnius" size="12">
+  </label>
+
+  <label>LRMD President name
+    <input id="f-pres-name" value="Valerijus Simulik LY2QT" size="26">
+  </label>
+
+  <label>Contest Coordinator name
+    <input id="f-coord-name" value="" size="26" placeholder="Name Surname LYxXX">
+  </label>
+
+  <button onclick="window.print()">Print / Save PDF</button>
+
+  <a class="link-en" href="diploma_lt.html">← LT versija</a>
+
+  <div class="warn">
+    <strong>⚠ Print settings</strong> — in browser dialog set:
+    <code>Paper size: A4</code> · <code>Layout: Landscape</code> · <strong><code>Margins: None</code></strong> · <code>Background graphics: ON</code>.
+    Without these the diploma will be scaled down or the herbai border will be cropped.
+  </div>
+</div>
+
+<div class="page-wrap">
+ <div class="scale-wrap">
+  <div class="diploma">
+    <div class="border-frame">
+      <div class="border-top"></div>
+      <div class="border-right"></div>
+      <div class="border-bottom"></div>
+      <div class="border-left"></div>
+    </div>
+
+    <div class="content">
+      <div class="left-col">
+        <img class="lrmd-logo" src="assets/lrmd_logo.png" alt="LRMD">
+        <div class="city-year">
+          <div class="city" id="o-city">Vilnius</div>
+          <div class="year" id="o-year">2025</div>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="contest-title">
+          <span class="lt">Lietuvos mobiliųjų portabiliųjų radijo stočių čempionatas</span>
+          <span class="en">Work All Lithuania Contest</span>
+        </div>
+
+        <div class="diploma-word">DIPLOMA</div>
+
+        <div class="award-line">Awarded to</div>
+        <div class="recipient" id="o-recipient">Janis Oskars Vanags, YL3AD</div>
+        <div class="recipient-line"></div>
+        <div class="for-line">for taking</div>
+        <div class="place-line"><span id="o-place">I</span> place</div>
+        <div class="category-line" id="o-category">in DX (foreign participants) category</div>
+      </div>
+
+      <div class="signatures">
+        <div class="sig">
+          <div class="sig-name" id="o-pres-name">Valerijus Simulik LY2QT</div>
+          <div class="sig-role">LRMD President</div>
+        </div>
+        <div class="sig">
+          <div class="sig-name" id="o-coord-name">&nbsp;</div>
+          <div class="sig-role">Contest Coordinator</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vertical-divider"></div>
+  </div>
+ </div>
+</div>
+
+<script src="diploma.js"></script>
+</body>
+</html>

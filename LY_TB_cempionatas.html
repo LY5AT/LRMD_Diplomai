@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<title>LY-TB čempionato diplomas (LT)</title>
+<script src="auth.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Montserrat:wght@200;300;400;500;700;900&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="diploma.css">
+<link rel="stylesheet" href="diploma_lytb.css">
+</head>
+<body class="lytb">
+
+<div class="controls">
+  <h2>LY-TB čempionato diplomas — laukai</h2>
+
+  <label>Gavėjas (vardas + šaukinys arba klubo/miesto pavadinimas)
+    <input id="f-recipient" value="Petras Petraitis, LY1XX" size="40">
+  </label>
+
+  <label>Vieta (romėniškas skaičius)
+    <select id="f-place">
+      <option selected>I</option><option>II</option><option>III</option>
+    </select>
+  </label>
+
+  <label>Kategorija
+    <select id="f-category">
+      <optgroup label="— Individualios (su vieta) —">
+        <option value="asmeninėje įskaitoje" data-type="standard" selected>asmeninėje įskaitoje</option>
+        <option value="komandinėje įskaitoje" data-type="standard">komandinėje įskaitoje</option>
+        <option value="klubų įskaitoje" data-type="standard">klubų įskaitoje</option>
+        <option value="miestų įskaitoje" data-type="standard">miestų įskaitoje</option>
+        <option value="rajonų įskaitoje" data-type="standard">rajonų įskaitoje</option>
+        <option value="jaunimo (iki 18 m.) įskaitoje" data-type="standard">jaunimo (iki 18 m.) įskaitoje</option>
+        <option value="jaunučių (iki 14 m.) įskaitoje" data-type="standard">jaunučių (iki 14 m.) įskaitoje</option>
+        <option value="moterų įskaitoje" data-type="standard">moterų įskaitoje</option>
+        <option value="veteranų (virš 60 m.) įskaitoje" data-type="standard">veteranų (virš 60 m.) įskaitoje</option>
+        <option value="mažos galios (iki 100 W) įskaitoje" data-type="standard">mažos galios (iki 100 W) įskaitoje</option>
+        <option value="QRP (iki 5 W) įskaitoje" data-type="standard">QRP (iki 5 W) įskaitoje</option>
+        <option value="stebėtojų (SWL) įskaitoje" data-type="standard">stebėtojų (SWL) įskaitoje</option>
+      </optgroup>
+      <optgroup label="— Specialūs (be vietos) —">
+        <option value="už geriausią CW rezultatą" data-type="special">CW — geriausias rezultatas</option>
+        <option value="už geriausią SSB rezultatą" data-type="special">SSB — geriausias rezultatas</option>
+      </optgroup>
+    </select>
+  </label>
+
+  <label>Čempionato Nr.
+    <input id="f-edition" value="61" size="4">
+  </label>
+
+  <label>Data
+    <input id="f-date" value="2025-09-28" size="12">
+  </label>
+
+  <label>LRMD prezidento vardas
+    <input id="f-pres-name" value="Valerijus Simulik LY2QT" size="26">
+  </label>
+
+  <label>TB koordinatoriaus pareigos
+    <select id="f-coord-role">
+      <option value="TB koordinatorius">TB koordinatorius</option>
+      <option value="TB koordinatorė" selected>TB koordinatorė</option>
+    </select>
+  </label>
+
+  <label>TB koordinatoriaus vardas
+    <input id="f-coord-name" value="Karolina Vaičiūnaitė LY6C" size="26">
+  </label>
+
+  <button onclick="window.print()">Spausdinti / PDF</button>
+
+  <a class="link-en" href="index.html">← Atgal</a>
+
+  <div class="warn">
+    <strong>⚠ Spausdinant svarbu</strong> — naršyklės dialoge:
+    <code>Paper size: A4</code> · <code>Layout: Landscape</code> · <strong><code>Margins: None</code></strong> · <code>Background graphics: ON</code>.
+  </div>
+</div>
+
+<div class="page-wrap">
+ <div class="scale-wrap">
+  <div class="diploma">
+
+    <!-- Dekoratyvūs SVG elementai: radijo bangų propagacija kampuose -->
+    <svg class="deco-corner deco-tl" viewBox="0 0 200 200" aria-hidden="true">
+      <g fill="none" stroke="#1B2575" stroke-width="0.7" opacity="0.18">
+        <circle cx="0" cy="0" r="40"/>
+        <circle cx="0" cy="0" r="65"/>
+        <circle cx="0" cy="0" r="90"/>
+        <circle cx="0" cy="0" r="115"/>
+        <circle cx="0" cy="0" r="140"/>
+        <circle cx="0" cy="0" r="165"/>
+        <circle cx="0" cy="0" r="190"/>
+      </g>
+    </svg>
+    <svg class="deco-corner deco-br" viewBox="0 0 200 200" aria-hidden="true">
+      <g fill="none" stroke="#1B2575" stroke-width="0.7" opacity="0.18">
+        <circle cx="200" cy="200" r="40"/>
+        <circle cx="200" cy="200" r="65"/>
+        <circle cx="200" cy="200" r="90"/>
+        <circle cx="200" cy="200" r="115"/>
+        <circle cx="200" cy="200" r="140"/>
+        <circle cx="200" cy="200" r="165"/>
+        <circle cx="200" cy="200" r="190"/>
+      </g>
+    </svg>
+
+    <!-- Auksinis dekoratyvinis rėmas -->
+    <div class="gold-frame"></div>
+
+    <!-- Didelis "61" kaip watermark -->
+    <div class="edition-watermark" id="o-edition-bg">61</div>
+
+    <div class="lytb-content">
+
+      <!-- Viršutinė juosta: LRSF + pavadinimas + LRMD (bendros varžybos) -->
+      <div class="header">
+        <img class="org-logo lrsf-logo" src="assets/lrsf_logo.png" alt="LRSF">
+        <div class="header-text">
+          <div class="edition-line"><span id="o-edition">61</span>-asis</div>
+          <div class="contest-name">Lietuvos trumpųjų bangų radijo ryšių čempionatas</div>
+        </div>
+        <img class="org-logo lrmd-logo-small" src="assets/lrmd_logo.png" alt="LRMD">
+      </div>
+
+      <!-- DIPLOMAS -->
+      <div class="lytb-title">DIPLOMAS</div>
+
+      <!-- Apdovanojimo info -->
+      <div class="award-block">
+        <div class="award-line" id="o-award-line">Apdovanojamas</div>
+        <div class="recipient" id="o-recipient">Petras Petraitis, LY1XX</div>
+        <div class="recipient-line"></div>
+        <div class="for-line">užėmęs</div>
+        <div class="place-line"><span id="o-place">I</span> vietą</div>
+        <div class="category-line" id="o-category">asmeninėje įskaitoje</div>
+      </div>
+
+      <!-- Apatinė juosta: data + parašai -->
+      <div class="footer-block">
+        <div class="date-block">
+          <div class="date" id="o-date">2025-09-28</div>
+        </div>
+        <div class="signatures-row">
+          <div class="sig">
+            <div class="sig-name" id="o-pres-name">Valerijus Simulik LY2QT</div>
+            <div class="sig-role">LRMD prezidentas</div>
+          </div>
+          <div class="sig">
+            <div class="sig-name" id="o-coord-name">Karolina Vaičiūnaitė LY6C</div>
+            <div class="sig-role" id="o-coord-role">TB koordinatorė</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+ </div>
+</div>
+
+<script src="diploma.js"></script>
+<script>
+  // Sinchronizuoti papildomus laukus (data, edition, parašai)
+  window.addEventListener('DOMContentLoaded', () => {
+    const bind = (inputId, outputId, also) => {
+      const inp = document.getElementById(inputId);
+      const out = document.getElementById(outputId);
+      if (!inp || !out) return;
+      const sync = () => {
+        out.textContent = inp.value;
+        if (also) also.textContent = inp.value;
+      };
+      inp.addEventListener('input', sync);
+      inp.addEventListener('change', sync);
+      sync();
+    };
+    bind('f-edition', 'o-edition', document.getElementById('o-edition-bg'));
+    bind('f-date', 'o-date');
+    bind('f-pres-name', 'o-pres-name');
+    bind('f-coord-role', 'o-coord-role');
+    bind('f-coord-name', 'o-coord-name');
+  });
+</script>
+
+</body>
+</html>

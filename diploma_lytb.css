@@ -1,0 +1,255 @@
+/* ============================================================
+   LY-TB čempionato diplomas — kūrybiškas šablonas
+   Tema: trumposios bangos / radijo propagacija
+   Spalvos: navy + auksas + balta
+   Skirtingas vizualas nuo WAL (be savivaldybių herbų rėmo)
+   ============================================================ */
+
+/* Atjungti default herbų rėmą iš diploma.css */
+body.lytb .border-frame { display: none !important; }
+body.lytb .vertical-divider { display: none !important; }
+body.lytb .content { display: none !important; }
+body.lytb .signatures { display: none !important; }
+body.lytb .content::before { display: none !important; }
+
+/* ====== LY-TB diplomo specifinis vidinis turinys ====== */
+.lytb .diploma {
+  background: #ffffff;
+  position: relative;
+}
+
+/* Auksinis dekoratyvinis rėmas (dvigubas) */
+.gold-frame {
+  position: absolute;
+  inset: 8mm;
+  border: 1.5pt solid #c9a200;
+  outline: 0.4pt solid #c9a200;
+  outline-offset: 1.5mm;
+  pointer-events: none;
+  z-index: 1;
+}
+.gold-frame::after {
+  content: '';
+  position: absolute;
+  inset: 1.5mm;
+  border: 0.4pt solid #1B2575;
+  pointer-events: none;
+}
+
+/* Dekoratyviniai SVG kampuose — radijo propagacijos koncentriniai ratai */
+.deco-corner {
+  position: absolute;
+  width: 80mm;
+  height: 80mm;
+  pointer-events: none;
+  z-index: 0;
+}
+.deco-tl { top: 0; left: 0; }
+.deco-tr { top: 0; right: 0; }
+.deco-bl { bottom: 0; left: 0; }
+.deco-br { bottom: 0; right: 0; }
+
+/* Didelis čempionato nr. kaip watermark fone */
+.edition-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Cormorant Garamond', 'Montserrat', serif;
+  font-weight: 700;
+  font-size: 280pt;
+  color: rgba(201, 162, 0, 0.06);
+  line-height: 1;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Vidinis turinys */
+.lytb-content {
+  position: absolute;
+  inset: 18mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+/* Viršus: LRSF (kairėje) + pavadinimas + LRMD (dešinėje) — bendros varžybos */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8mm;
+  margin-top: 4mm;
+  margin-bottom: 6mm;
+  width: 100%;
+  justify-content: center;
+}
+.org-logo {
+  flex-shrink: 0;
+  height: 34mm;
+  width: auto;
+  max-width: 34mm;
+  object-fit: contain;
+}
+.header-text {
+  text-align: center;
+  color: #1B2575;
+}
+.edition-line {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 14pt;
+  color: #c9a200;
+  letter-spacing: 0.05em;
+  margin-bottom: 2mm;
+}
+.edition-line span {
+  font-size: 26pt;
+  color: #c9a200;
+  font-weight: 700;
+}
+.contest-name {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 600;
+  font-size: 15pt;
+  color: #1B2575;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+.contest-name-en {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 400;
+  font-size: 11pt;
+  color: #5a6bb3;
+  font-style: italic;
+  margin-top: 1mm;
+}
+
+/* Pagrindinė antraštė DIPLOMAS */
+.lytb-title {
+  font-family: 'Cormorant Garamond', 'Montserrat', serif;
+  font-weight: 600;
+  font-size: 88pt;
+  color: #1B2575;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  margin: 4mm 0 2mm;
+  text-align: center;
+  position: relative;
+}
+.lytb-title::before,
+.lytb-title::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 28mm;
+  height: 0.6mm;
+  background: linear-gradient(to right, transparent, #c9a200, transparent);
+}
+.lytb-title::before { right: calc(100% + 8mm); }
+.lytb-title::after { left: calc(100% + 8mm); background: linear-gradient(to left, transparent, #c9a200, transparent); }
+
+/* Apdovanojimo blokas */
+.award-block {
+  text-align: center;
+  color: #1B2575;
+  margin-top: 4mm;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.award-block .award-line {
+  font-size: 14pt;
+  font-weight: 400;
+  margin-bottom: 3mm;
+}
+.award-block .recipient {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28pt;
+  font-weight: 600;
+  color: #1B2575;
+  margin-bottom: 1mm;
+}
+.award-block .recipient-line {
+  width: 130mm;
+  border-bottom: 1.5pt dotted #c9a200;
+  height: 1px;
+  margin: 0 auto 4mm;
+}
+.award-block .for-line {
+  font-size: 13pt;
+  font-weight: 400;
+  margin-bottom: 1mm;
+}
+.award-block .place-line {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32pt;
+  font-weight: 700;
+  color: #c9a200;
+  margin-bottom: 2mm;
+}
+.award-block .category-line {
+  font-size: 14pt;
+  font-style: italic;
+  color: #1B2575;
+}
+
+/* Apatinė juosta — data ir parašai */
+.footer-block {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: end;
+  margin-top: auto;
+  margin-bottom: 2mm;
+  color: #1B2575;
+}
+.date-block {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+}
+.date-block .city {
+  font-size: 18pt;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.date-block .date {
+  font-size: 13pt;
+  font-weight: 400;
+  color: #5a6bb3;
+  margin-top: 1mm;
+}
+.signatures-row {
+  display: flex;
+  justify-content: space-around;
+  font-size: 11pt;
+}
+.signatures-row .sig {
+  text-align: center;
+  min-width: 60mm;
+  width: 60mm;
+}
+.signatures-row .sig-name {
+  font-weight: 500;
+  color: #1B2575;
+  padding: 0 6mm 1mm;
+  margin: 0 auto 1.5mm;
+  width: 50mm;
+  border-bottom: 0.4pt solid #8a93b8;
+  min-height: 1.2em;
+  white-space: nowrap;
+}
+.signatures-row .sig-role {
+  font-size: 10pt;
+  font-weight: 600;
+  color: #1B2575;
+  font-style: italic;
+}
+
+/* Slėpti specialių apdovanojimų atveju */
+.lytb .award-block .for-line[style*="none"],
+.lytb .award-block .place-line[style*="none"] {
+  display: none;
+}
