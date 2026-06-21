@@ -7,7 +7,7 @@
 (function () {
   const REQUIRED_USER = "LRMD";
   const REQUIRED_PASS_HASH =
-    "122742517b0c0c879956aed3698029a60f8f15f2bf6ea46331de8a9c71e93076";
+    "fd6fa525939433bc19edb8c41f0507c2a2b42457d9e4eaf51abfb7417f74aff5";
   const STORAGE_KEY = "lrmd_diplomai_auth";
   const TOKEN_VALID_MS = 30 * 24 * 60 * 60 * 1000;
 
